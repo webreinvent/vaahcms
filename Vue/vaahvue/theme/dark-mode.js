@@ -17,7 +17,7 @@
 // bootstrap payload. The localStorage entry below is a PRE-PAINT CACHE
 // only — the last resolved scheme — never the source of truth, and this
 // file is the only localStorage usage in the SPA (feature verification:
-// `grep -rn "localStorage" packages/vaahcms/Vue/vaahtwo`).
+// `grep -rn "localStorage" packages/vaahcms/Vue`).
 
 export const DARK_MODE_CLASS = 'app-dark'
 

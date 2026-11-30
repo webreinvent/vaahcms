@@ -1,17 +1,17 @@
 # CSS Class Migration Table — v3 DOM → OpenVue v4 (R4.8)
 
 **M3-T2 (F10) deliverable.** Produced as the Phase 0 gate for the frontend
-slice: every v3 DOM class measured in this package (`packages/vaahcms/Vue/vaahtwo`)
+slice: every v3 DOM class measured in this package (`packages/vaahcms/Vue`)
 gets a row with an occurrence count, the v4 replacement, and the file list.
 The frontend rewrites (F11) are executed **against** this table.
 
 Re-verify with (from the repo root):
 
 ```
-grep -rc <class> packages/vaahcms/Vue/vaahtwo --include="*.vue"
+grep -rc <class> packages/vaahcms/Vue --include="*.vue"
 grep -rE "p-button-sm|p-inputtext-sm|p-datatable-sm|p-inputswitch-sm|p-fluid|p-highlight|p-float-label|p-link" \
-     packages/vaahcms/Vue/vaahtwo --include="*.vue"     # scenario 2 — zero
-grep -rn "is-small" packages/vaahcms/Vue/vaahtwo --include="*.vue"     # scenario 3 — zero
+     packages/vaahcms/Vue --include="*.vue"     # scenario 2 — zero
+grep -rn "is-small" packages/vaahcms/Vue --include="*.vue"     # scenario 3 — zero
 ```
 
 ## Status legend

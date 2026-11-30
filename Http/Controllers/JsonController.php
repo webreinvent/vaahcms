@@ -180,7 +180,7 @@ class JsonController extends Controller
         // M3-T1 (F09) — dark mode preference for the OpenVue theme foundation.
         // 'light' | 'dark' | 'system' for the authenticated user, null for
         // guests — the SPA's pre-bootstrap dark-mode module applies it
-        // (VaahCMS/Vue/vaahtwo/vaahvue/theme/dark-mode.js).
+        // (VaahCMS/Vue/vaahvue/theme/dark-mode.js).
         $data['theme'] = [
             'dark_mode' => \Auth::check() ? vh_dark_mode_preference() : null,
         ];

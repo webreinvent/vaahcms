@@ -72,7 +72,7 @@ export default defineConfig({
             name: 'MyApp',
 
         },*/
-        outDir: './../../Resources/assets/backend/vaahtwo/build/',
+        outDir: './../Resources/assets/backend/vaahtwo/build/',
         rollupOptions: {
             input: {
                 main: fileURLToPath(new URL('./index.html', import.meta.url)),

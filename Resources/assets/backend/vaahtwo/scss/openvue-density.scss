@@ -3,7 +3,7 @@
 // The root rem scale is the single density lever (upstream: "OpenVue UI
 // components use rem units … use the root font-size to adjust the size of
 // the components globally"): at a 14px root, the preset's density tokens
-// (declared in Vue/vaahtwo/vaahvue/theme/openvue.js under
+// (declared in Vue/vaahvue/theme/openvue.js under
 // extend.vaah.density) resolve to the absolute targets —
 //
 //   base text      14px = 1rem
