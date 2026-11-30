@@ -81,10 +81,10 @@ Route::group(
     function () {
         //------------------------------------------------
         Route::get( '/assets', 'UserSettingController@getAssets' )
-            ->name( 'vh.backend.settings.env.assets' );
+            ->name( 'vh.backend.settings.user-setting.assets' );
         //------------------------------------------------
         Route::get( '/list', 'UserSettingController@getList' )
-            ->name( 'vh.backend.settings.env.list' );
+            ->name( 'vh.backend.settings.user-setting.list' );
         //------------------------------------------------
         Route::post( '/field/store', 'UserSettingController@storeField' )
             ->name( 'vh.backend.settings.env.store.field' );
@@ -176,7 +176,7 @@ Route::group(
     function () {
         //------------------------------------------------
         Route::post( '/assets', 'BackupsController@getAssets' )
-            ->name( 'vh.backend.settings.localization.assets' );
+            ->name( 'vh.backend.settings.backups.assets' );
         //------------------------------------------------
         Route::post( '/list', 'BackupsController@getList' )
             ->name( 'vh.backend.settings.localization.list' );

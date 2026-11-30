@@ -69,6 +69,6 @@ function () {
      * Get Item Roles
      */
     Route::get('/item/{id}/roles', 'PermissionsController@getItemRoles')
-        ->name('backend.vaah.permissions.role');
+        ->name('vh.backend.vaah.api.permissions.role');
 
 });
