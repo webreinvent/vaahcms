@@ -8,7 +8,7 @@
 $settings =  [
     'app_name' => 'VaahCMS',
     'app_slug' => 'vaahcms',
-    'version' => '3.0.3',
+    'version' => '3.0.0',
     'php_version_required' => '8.3',
     'get_config_version' => false,
     'website' => 'https://vaah.dev/cms',

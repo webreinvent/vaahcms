@@ -33,3 +33,13 @@
     background: var(--p-content-hover-background);
     color: var(--p-content-hover-color);
 }
+
+// The row currently open in a list-and-item view. A module's `setRowClass`
+// applies `.vc-row-active` to that row; this paints a subtle, scheme-aware
+// primary tint on it (the primary colour flips with the theme, so it reads on
+// both the light and dark CMS schemes). Unlayered so it beats the OpenVue
+// striped-row background; `!important` also covers the case where a module's
+// own (unlayered) engine CSS ships a striped-row rule that ties on specificity.
+.p-datatable .p-datatable-tbody tr.vc-row-active {
+    background: color-mix(in srgb, var(--p-primary-color) 25%, transparent) !important;
+}
