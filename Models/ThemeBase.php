@@ -478,30 +478,6 @@ class ThemeBase extends VaahModel {
             return $response;
         }
 
-        /*
-         * F06 / R5.10 — third-party asset contract gate: runs BEFORE
-         * Migration::runMigrations / seeds / copyAssets, so a detected
-         * PrimeVue 3 theme bundle is refused with the same shape a
-         * dependency failure returns — no migration, no seed, no asset
-         * copy, and is_active stays 0.
-         */
-        $contract_errors = vh_asset_contract_errors(
-            config('vaahcms.themes_path').'/'.$item->name,
-            $item->slug,
-            vh_theme_css_prefix($item->slug),
-            'theme'
-        );
-
-        if(count($contract_errors) > 0)
-        {
-            $response['success'] = false;
-            foreach ($contract_errors as $contract_error)
-            {
-                $response['errors'][] = $contract_error;
-            }
-            return $response;
-        }
-
         if(!isset($item->is_migratable) || (isset($item->is_migratable) && $item->is_migratable == true))
         {
 
