@@ -69,7 +69,7 @@ function () {
         ->name( 'vh.backend.themes.install.updates' );
     //------------------------------------------------
     Route::any( '/publish/assets', 'ThemesController@publishAssets' )
-        ->name( 'vh.backend.themes.setup.publish.assets' );
+        ->name( 'vh.backend.themes.publish.assets' );
     //------------------------------------------------
 
 });
