@@ -6,14 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use ZanySoft\Zip\Zip;
+use WebReinvent\VaahCms\Libraries\Zip;
 
 
 class ThemeBase extends VaahModel {
 
     use SoftDeletes;
     //-------------------------------------------------
-    protected $connection= 'mysql';
     //-------------------------------------------------
     protected $table = 'vh_themes';
 
@@ -53,7 +52,7 @@ class ThemeBase extends VaahModel {
 
     protected function serializeDate(DateTimeInterface $date)
     {
-        $date_time_format = config('settings.global.datetime_format','Y-m-d H:i:s');
+        $date_time_format = config('settings.global.datetime_format');
 
         return $date->format($date_time_format);
 
@@ -478,7 +477,6 @@ class ThemeBase extends VaahModel {
         {
             return $response;
         }
-
 
         if(!isset($item->is_migratable) || (isset($item->is_migratable) && $item->is_migratable == true))
         {

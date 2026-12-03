@@ -46,7 +46,7 @@ Route::group(
             ->name( 'vh.backend.resend.security.otp' );
 
         Route::any( '/faker', 'Frontend\WelcomeController@getFaker' )
-            ->name( 'vh.backend.faker.get' );
+            ->name( 'vh.backend.general.faker' );
 
         //------------------------------------------------
 
@@ -116,7 +116,8 @@ Route::group(
                 Route::get( '/users/{name?}', 'JsonController@getUsers' )
                     ->name( 'vh.backend.json.users' );
                 //------------------------------------------------
-
+                Route::post( '/dark-mode', 'JsonController@postDarkMode' )
+                    ->name( 'vh.backend.json.dark_mode' );
                 //------------------------------------------------
             });
 
@@ -128,22 +129,6 @@ Route::group(
     });
 
 
-Route::group(
-    [
-        'prefix'     => 'backend',
-        'middleware' => ['web'],
-        'namespace'  => 'WebReinvent\VaahCms\Http\Controllers'
-    ],
-    function () {
-        //------------------------------------------------
-        //------------------------------------------------
-        Route::post( '/signin/post', 'PublicController@postLogin' )
-            ->name( 'vh.backend.signin.post' );
-        //------------------------------------------------
-        //------------------------------------------------
-        //------------------------------------------------
-        //------------------------------------------------
-    });
 
 
 
