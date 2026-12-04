@@ -9,7 +9,7 @@
 
 <br/>
 
-**VaahCMS** is built  with `Laravel 10`, `Vue 3`, `Pinia`, and `PrimeVue` which follows **Hierarchical Model View Controller (HMVC)** architectural pattern which supports multiple **Modules** and **Themes**. Each module and theme can be setup with just `blade` files support or can have its own frontend JavaScript library e.g. `Vue` or `React`.
+**VaahCMS** is built  with `Laravel 13`, `Vue 3`, `Pinia`, and `PrimeVue` which follows **Hierarchical Model View Controller (HMVC)** architectural pattern which supports multiple **Modules** and **Themes**. Each module and theme can be setup with just `blade` files support or can have its own frontend JavaScript library e.g. `Vue` or `React`.
 
 - [Introduction](https://vaah.dev/cms)
 - [Features](https://vaah.dev/cms/features)
@@ -35,6 +35,8 @@ Well, not next time. Use `VaahCMS` in your next project and develop applications
 - Isolated `Vue` or `React` App for each Module & Theme
 
 - Shipped with **headless** CMS with build in API, so you can plug and play with any frontend framework `like Nuxt` or `Next`.
+
+- Built in **dark mode** for the backend
 
 - `CMS Module` is inspired from the simplicity of WordPress
 
