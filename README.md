@@ -36,6 +36,8 @@ Well, not next time. Use `VaahCMS` in your next project and develop applications
 
 - Shipped with **headless** CMS with build in API, so you can plug and play with any frontend framework `like Nuxt` or `Next`.
 
+- Built in **dark mode** for the backend
+
 - `CMS Module` is inspired from the simplicity of WordPress
 
 <br/>
