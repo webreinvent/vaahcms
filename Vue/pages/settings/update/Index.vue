@@ -157,8 +157,8 @@ onMounted(async () => {
                      same bordered, headed treatment the backend_update view uses —
                      instead of a bare bold label + an unstyled div. -->
                 <Panel class="vc-dense mt-3">
-                    <template #header>
-                        <div class="flex flex-row p-1">
+                    <template class="p-1" #header>
+                        <div class="flex flex-row">
                             <div>
                                 <b class="mr-1 vaah-type-section">{{ root.assets.language_strings.update.new_updates }}:</b>
                             </div>
