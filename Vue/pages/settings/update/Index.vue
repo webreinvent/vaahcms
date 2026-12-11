@@ -62,7 +62,7 @@ onMounted(async () => {
 
         <div v-if="store.backend_update">
             <div v-if="store.release" class="vaah-type-body">
-                <Message class="py-2" icon="pi-sync pi"
+                <Message class="py-2" icon="pi pi-sync"
                     severity="success" :closable="false">
                     <p>{{root.assets.language_strings.update.a_newer_version}}<b>{{ store.remote_version }}</b> {{root.assets.language_strings.update.of_vaahcms_is_available}}</p>
                 </Message>
@@ -144,7 +144,7 @@ onMounted(async () => {
                 <!-- UT-130 — The "major release, manual upgrade" notice is a Message
                      (green, like the backend_update banner) rather than a bare
                      line of text. -->
-                <Message severity="success" :closable="false" class="py-2" icon="pi-sync pi">
+                <Message severity="success" :closable="false" class="py-2" icon="pi pi-sync">
                     <p>
                         {{ root.assets.language_strings.update.a_newer_version }}
                         <b>{{ store.remote_version }}</b>
