@@ -75,7 +75,7 @@ onMounted(async () => {
                             </div>
                         </div>
                     </template>
-                    <div style="white-space: break-spaces;">
+                    <div class="release-body">
                         {{store.release.body}}
                     </div>
                     <div class="field-checkbox mt-3">
@@ -164,7 +164,7 @@ onMounted(async () => {
                             </div>
                         </div>
                     </template>
-                    <div style="white-space: break-spaces;">
+                    <div class="release-body">
                         {{store.release.body}}
                     </div>
 
@@ -185,6 +185,12 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
+/* UT-130 — long GitHub release bodies wrap onto multiple lines (break-spaces)
+   instead of overflowing the panel. */
+.release-body {
+    white-space: break-spaces;
+}
+
 /* UT-130 — The "current version" banner is a notice, not a list item: a Message is
    display:flex, so its icon + content sit at the left edge no matter what
    `text-center` does to the inline text inside them. Centering the flex row's
