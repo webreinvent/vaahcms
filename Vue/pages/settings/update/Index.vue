@@ -141,7 +141,7 @@ onMounted(async () => {
         </div>
         <div v-if="store.manual_update">
             <div v-if="store.release">
-                <!-- The "major release, manual upgrade" notice is a Message
+                <!-- UT-130 — The "major release, manual upgrade" notice is a Message
                      (green, like the backend_update banner) rather than a bare
                      line of text. -->
                 <Message severity="success" :closable="false" class="py-2" icon="pi-sync pi">
@@ -153,7 +153,7 @@ onMounted(async () => {
                     </p>
                 </Message>
 
-                <!-- "New Updates:" and the manual steps now sit in a Panel — the
+                <!-- UT-130 — "New Updates:" and the manual steps now sit in a Panel — the
                      same bordered, headed treatment the backend_update view uses —
                      instead of a bare bold label + an unstyled div. -->
                 <Panel class="vc-dense mt-3">
@@ -185,7 +185,7 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
-/* The "current version" banner is a notice, not a list item: a Message is
+/* UT-130 — The "current version" banner is a notice, not a list item: a Message is
    display:flex, so its icon + content sit at the left edge no matter what
    `text-center` does to the inline text inside them. Centering the flex row's
    main axis puts the whole banner in the middle. Scoped to this Message only
