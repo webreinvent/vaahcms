@@ -123,7 +123,7 @@ const useVaah = vaah();
                     <ToggleSwitch v-model.bool="prop.data.is_active"
                                  v-bind:false-value="0"  v-bind:true-value="1"
                                 
-                                 @input="store.toggleIsActive(prop.data)"
+                                 @change="store.toggleIsActive(prop.data)"
                                  data-testid="permission-list_status"
                                  :aria-label="'Toggle active status for ' + (prop.data.name || '')"
                     />
