@@ -32,8 +32,8 @@ onMounted(async () => {
 </script>
 <template>
     <Panel class="vc-dense" v-if="root && root.assets">
-        <template class="p-1" #header>
-            <div class="flex flex-row">
+        <template #header>
+            <div class="flex flex-row p-1">
                 <div>
                     <!-- UT-130 — the page title was a <b>, so the screen had no
                          heading at all. The class list and the surrounding
@@ -49,7 +49,7 @@ onMounted(async () => {
             </div>
         </template>
         <Message
-            severity="info" :closable="false" class="text-center pt-1">
+            severity="info" :closable="false" class="text-center pt-1 mb-3 update-current-version">
             <p class="text-center"><i class="pi pi-bell" style="font-size: 1.2rem"></i></p>
             <div class="text-center" v-if="root.assets
                             && root.assets.vaahcms
@@ -62,27 +62,27 @@ onMounted(async () => {
 
         <div v-if="store.backend_update">
             <div v-if="store.release" class="vaah-type-body">
-                <Message class="py-2" icon="pi-sync pi"
+                <Message class="py-2" icon="pi pi-sync"
                     severity="success" :closable="false">
                     <p>{{root.assets.language_strings.update.a_newer_version}}<b>{{ store.remote_version }}</b> {{root.assets.language_strings.update.of_vaahcms_is_available}}</p>
                 </Message>
 
                 <Panel class="vc-dense">
-                    <template class="p-1" #header>
-                        <div class="flex flex-row">
+                    <template #header>
+                        <div class="flex flex-row p-1">
                             <div>
                                 <b class="mr-1 vaah-type-section">{{root.assets.language_strings.update.new_updates}}:</b>
                             </div>
                         </div>
                     </template>
-                    <div style="white-space: break-spaces;">
+                    <div class="release-body">
                         {{store.release.body}}
                     </div>
                     <div class="field-checkbox mt-3">
                         <Checkbox inputId="binary"
                                   v-model="store.backup_database"
                                   data-testid="setting-update_confirmation"
-                                  @input="store.is_button_active = true"
+                                  @change="store.is_button_active = true"
                                   :binary="true"
                                   class="vc-dense"/>
                         <label for="binary">{{root.assets.language_strings.update.new_updates_message}}</label>
@@ -141,26 +141,43 @@ onMounted(async () => {
         </div>
         <div v-if="store.manual_update">
             <div v-if="store.release">
-                {{ root.assets.language_strings.update.a_newer_version }} <b>{{store.remote_version}}</b> {{ root.assets.language_strings.update.of_vaahcms_is_available }}
-                {{ root.assets.language_strings.update.major_release_message }}
-                <hr/>
-                <b>New Updates:</b>
-                <div class="content">
+                <!-- UT-130 — The "major release, manual upgrade" notice is a Message
+                     (green, like the backend_update banner) rather than a bare
+                     line of text. -->
+                <Message severity="success" :closable="false" class="py-2" icon="pi pi-sync">
+                    <p>
+                        {{ root.assets.language_strings.update.a_newer_version }}
+                        <b>{{ store.remote_version }}</b>
+                        {{ root.assets.language_strings.update.of_vaahcms_is_available }}
+                        {{ root.assets.language_strings.update.major_release_message }}
+                    </p>
+                </Message>
 
-                    {{store.release.body}}
-                </div>
+                <!-- UT-130 — "New Updates:" and the manual steps now sit in a Panel — the
+                     same bordered, headed treatment the backend_update view uses —
+                     instead of a bare bold label + an unstyled div. -->
+                <Panel class="vc-dense mt-3">
+                    <template #header>
+                        <div class="flex flex-row p-1">
+                            <div>
+                                <b class="mr-1 vaah-type-section">{{ root.assets.language_strings.update.new_updates }}:</b>
+                            </div>
+                        </div>
+                    </template>
+                    <div class="release-body">
+                        {{store.release.body}}
+                    </div>
 
-                <b>{{ root.assets.language_strings.update.steps_of_manually_upgrade }}</b>
-                <ol class="ml-4">
-                    <li>{{ root.assets.language_strings.update.go_to_root_path }}</li>
-                    <li v-html="root.assets.language_strings.update.verify_version_in_composer_json"></li>
-                    <li v-html="root.assets.language_strings.update.run_composer_update"></li>
-                    <li>{{ root.assets.language_strings.update.update_publish_assets }}</li>
-                    <li>{{ root.assets.language_strings.update.run_migrations_and_seeds }}</li>
-                    <li>{{ root.assets.language_strings.update.clear_cache_button }}</li>
-                </ol>
-
-
+                    <b class="block mt-3">{{ root.assets.language_strings.update.steps_of_manually_upgrade }}</b>
+                    <ol class="ml-4">
+                        <li>{{ root.assets.language_strings.update.go_to_root_path }}</li>
+                        <li v-html="root.assets.language_strings.update.verify_version_in_composer_json"></li>
+                        <li v-html="root.assets.language_strings.update.run_composer_update"></li>
+                        <li>{{ root.assets.language_strings.update.update_publish_assets }}</li>
+                        <li>{{ root.assets.language_strings.update.run_migrations_and_seeds }}</li>
+                        <li>{{ root.assets.language_strings.update.clear_cache_button }}</li>
+                    </ol>
+                </Panel>
             </div>
         </div>
     </Panel>
@@ -168,6 +185,22 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
+/* UT-130 — long GitHub release bodies wrap onto multiple lines (break-spaces)
+   instead of overflowing the panel. */
+.release-body {
+    white-space: break-spaces;
+}
+
+/* UT-130 — The "current version" banner is a notice, not a list item: a Message is
+   display:flex, so its icon + content sit at the left edge no matter what
+   `text-center` does to the inline text inside them. Centering the flex row's
+   main axis puts the whole banner in the middle. Scoped to this Message only
+   (update-current-version) so the "newer version" success message below keeps
+   its left alignment. */
+.update-current-version {
+    justify-content: center;
+}
+
 /* M6-T4 (F23) — the terminal demo styles carried six literal hexes.
    A terminal is a CODE surface, not a page surface: it stays dark in both
    schemes, so its roles bind to the fixed neutral ramp (surface.900 for

@@ -121,7 +121,7 @@ const useVaah = vaah();
                                 
                                  data-testid="role-list_status"
                                  :aria-label="'Toggle active status for ' + (prop.data.name || '')"
-                                 @input="store.toggleIsActive(prop.data)"
+                                 @change="store.toggleIsActive(prop.data)"
                     />
                 </template>
             </Column>

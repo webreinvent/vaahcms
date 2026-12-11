@@ -102,7 +102,7 @@ const useVaah = vaah();
                                  v-bind:false-value="0"
                                  v-bind:true-value="1"
                                 
-                                 @input="store.toggleIsActive(prop.data)"
+                                 @change="store.toggleIsActive(prop.data)"
                     />
                 </template>
             </Column>
