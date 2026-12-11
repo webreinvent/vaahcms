@@ -32,8 +32,8 @@ onMounted(async () => {
 </script>
 <template>
     <Panel class="vc-dense" v-if="root && root.assets">
-        <template class="p-1" #header>
-            <div class="flex flex-row">
+        <template #header>
+            <div class="flex flex-row p-1">
                 <div>
                     <!-- UT-130 — the page title was a <b>, so the screen had no
                          heading at all. The class list and the surrounding
@@ -68,8 +68,8 @@ onMounted(async () => {
                 </Message>
 
                 <Panel class="vc-dense">
-                    <template class="p-1" #header>
-                        <div class="flex flex-row">
+                    <template #header>
+                        <div class="flex flex-row p-1">
                             <div>
                                 <b class="mr-1 vaah-type-section">{{root.assets.language_strings.update.new_updates}}:</b>
                             </div>
@@ -157,8 +157,8 @@ onMounted(async () => {
                      same bordered, headed treatment the backend_update view uses —
                      instead of a bare bold label + an unstyled div. -->
                 <Panel class="vc-dense mt-3">
-                    <template class="p-1" #header>
-                        <div class="flex flex-row">
+                    <template #header>
+                        <div class="flex flex-row p-1">
                             <div>
                                 <b class="mr-1 vaah-type-section">{{ root.assets.language_strings.update.new_updates }}:</b>
                             </div>
